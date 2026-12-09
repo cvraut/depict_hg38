@@ -1,0 +1,3 @@
+# Keep every file byte-for-byte as committed: MANIFEST.sha256 and setup_install.py check the SHA-256 of each file,
+# and Windows git would otherwise turn LF into CRLF on checkout.
+* -text

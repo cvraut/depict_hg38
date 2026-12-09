@@ -1,0 +1,9 @@
+url	https://drive.usercontent.google.com/download?id=0B3TrbUOwncN-NG9nTFdDbC1rNXc&resourcekey=0-Jts51YpkcZcGpvsOP29Kfw&export=download&confirm=t
+source	Google Drive link from perslab/depict README (DEPICT_v1_rel194.tar.gz); legacy Broad URL https://data.broadinstitute.org/mpg/depict/depict_download/bundles/DEPICT_v1_rel194.tar.gz returns HTTP 502
+filename	DEPICT_v1_rel194.tar.gz
+content_length_header	8849063455
+bytes_received	8849063455
+sha256	bd8794d1af98e4b4fa9b627167510fe7b098c14c71d1463e4f7d85aa36436040
+md5	b59ce7414b19d76d9576a1414ef3fda2
+uncompressed_total_bytes	16561478910
+downloaded	2026-11-13 14:21:18

@@ -1,0 +1,129 @@
+# DEPICT on GRCh38 with the 1000 Genomes 30x EUR-503 LD reference (this port; see README.md).
+# Run:  python\python.exe -E -s scripts\run_depict.py my_analysis.cfg   (from DEPICT_desktop; INSTALL.md)
+# @DATA@, @APP@, @RESULTS@ are filled in by scripts/setup_install.py, which writes config_hg38_template.cfg
+# Copy this file per analysis and change [PATHS], [GWAS FILE SETTINGS] and, if needed, the MAF data set.
+#
+# Choose ONE MAF data set (all four paths marked <MAF> must use the same one):
+#   maf0.01   - variants with MAF >= 1% in EUR-503 (closest to original DEPICT)
+#   maf0.001  - MAF >= 0.1%
+#   maf0.0001 - every variant present in EUR-503 (rare lead variants)
+# Null GWAS for the backgrounds:
+#   EUR-503 null GWAS (default; all MAF sets, needed for association_pvalue_cutoff 0.05):
+#       null_gwas_prefix: @DATA@/<MAF>/null_gwas/eur503_null
+#   original DGI null GWAS mapped to GRCh38 (maf0.01 only; P truncated at ~0.056, so 5e-8-type analyses only):
+#       null_gwas_prefix: @DATA@/maf0.01/null_gwas_dgi/dgi_1kg_grch38_null
+#       and use a different background_data_path (e.g. .../maf0.01/backgrounds_dgi) so the two never mix.
+
+[PATHS]
+
+# Output directory
+analysis_path: @RESULTS@/my_analysis
+
+
+[GWAS FILE SETTINGS]
+
+# GWAS summary statistics, GRCh38 positions (plain text or gzip)
+gwas_summary_statistics_file: C:/path/to/my_gwas_hg38.txt.gz
+
+# Lab settings: 0.05; DEPICT default: 5e-8
+association_pvalue_cutoff: 0.05
+
+label_for_output_files: my_analysis
+
+pvalue_col_name: P-value
+
+# Leave empty: positions come from chr_col_name / pos_col_name
+marker_col_name:
+chr_col_name: Chr
+pos_col_name: Pos_hg38
+
+# 'tab', 'comma', 'semicolon' or 'space'
+separator: tab
+
+
+[PLINK SETTINGS]
+
+# PLINK 1.9 (still required by the config; used only when clumping_engine = plink1.9)
+plink_executable: @APP@/tools/plink1.9/plink.exe
+
+# [hg38 port] Clumping engine: plink2 (default for GRCh38; ~100x faster at the relaxed background cutoffs) or plink1.9
+clumping_engine: plink2
+plink2_executable: @APP@/tools/plink2/plink2.exe
+# r^2 used by PLINK2 clumping: unphased (genotype r^2, as PLINK 1.9; default) or phased (haplotype r^2 from the phased
+# 30x panel; lowered by phasing errors, see logs/p3_ld_gap_tests.md)
+plink2_clump_r2: unphased
+plink2_memory_mb: 4000
+
+# GRCh38 EUR-503 LD panel (.bed/.bim/.fam for position mapping and PLINK 1.9; .pgen/.pvar/.psam for PLINK2)
+genotype_data_plink_prefix: @DATA@/genotypes/EUR503_1kG30x_GRCh38
+
+plink_clumping_snp_column_header: SNP
+association_pvalue_cutoff_column_header: P
+plink_clumping_distance: 500
+plink_clumping_r2: 0.1
+
+
+[DEPICT SETTINGS]
+
+step_construct_depict_loci: yes
+step_depict_geneprio: yes
+step_depict_gsea: yes
+step_depict_tissueenrichment: yes
+
+
+[MISC SETTINGS]
+
+number_of_threads: 4
+
+# Java heap (MB). Full gene sets need more than the example; check free RAM before raising.
+heap_size_in_mb: 12000
+
+# <MAF> LD collection (GRCh38, EUR-503, r^2 >= 0.5 bounds)
+collection_file: @DATA@/maf0.01/ld0.5_collection_EUR503_1kG30x_GRCh38_maf0.01.txt.gz
+
+# Full reconstituted gene sets (10,968 sets in DEPICT's output); the example subset is reconstituted_genesets_example.txt
+reconstituted_genesets_file: @DATA@/common/reconstituted_genesets/reconstituted_genesets_150901.binary
+
+tissue_expression_file: @DATA@/common/tissue_expression/GPL570EnsemblGeneExpressionPerTissue_DEPICT20130820_z_withmeshheader.txt
+tissue_mapping_file: @DATA@/common/tissue_expression/GPL570EnsemblGeneExpressionPerTissue_DEPICT20130820_z_withmeshheader_mapping.txt
+
+# GRCh38 gene annotation (Ensembl 76 coordinates for DEPICT's genes)
+depict_gene_annotation_file: @DATA@/common/mapping_and_annotation_files/GPL570ProbeENSGInfo+HGNC_reformatted_GRCh38_ens76.txt
+
+max_top_genes_for_gene_set: 10
+nr_repititions: 50
+nr_permutations: 500
+# Fixed seed (an integer) for the random draws of null loci in the Java step, so that a run can be repeated exactly.
+# Empty = a new random stream each run (original DEPICT behaviour; P values and FDR bins then differ slightly between
+# runs). See scripts/p5_seed_jar.py.
+random_seed:
+
+# MHC, lifted exactly from GRCh37 25,000,000-35,000,000
+mhc_start_bp: 24999772
+mhc_end_bp: 35032223
+
+# <MAF> background loci (created on demand per number of loci)
+background_data_path: @DATA@/maf0.01/backgrounds
+
+# <MAF> null GWAS (see the header)
+null_gwas_prefix: @DATA@/maf0.01/null_gwas/eur503_null
+
+go_mapping_file: @DATA@/common/mapping_and_annotation_files/GO.terms_alt_ids_withoutheader.tab
+mgi_mapping_file: @DATA@/common/mapping_and_annotation_files/VOC_MammalianPhenotype.rpt
+inweb_mapping_file: @DATA@/common/mapping_and_annotation_files/inweb_mapping.tab
+eqtl_mapping_file: @DATA@/common/mapping_and_annotation_files/2012-08-08-IlluminaAll96PercentIdentity-ProbeAnnotation-ProbesWithWrongMappingLengthFilteredOut-EnsemblAnnotation.txt
+eqtl_file: @DATA@/common/mapping_and_annotation_files/eQTLProbesFDR0.05.txt
+
+prioritize_genes_outside_input_loci: no
+leave_out_chr:
+
+number_random_runs: 500
+background_plink_clumping_pvalue: 0.0005
+
+export_cofunc_and_exit: no
+export_cofunc_type: binary
+export_cofunc_label: my_new_depict_cofunc
+
+req_fraction_of_background_files: 0.9
+
+java_executable: @APP@/tools/jdk/jdk8u512-b09/bin/java.exe

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it and the original DEPICT paper (see README.md)."
+title: "DEPICT-GRCh38: DEPICT v1 on GRCh38 with the 1000 Genomes 30x EUR LD reference (Windows package)"
+type: software
+version: 1.0.0
+date-released: 2026-12-04
+doi: 10.5281/zenodo.24841737
+license: GPL-3.0-or-later
+repository-code: "https://github.com/cvraut/depict_hg38"
+authors:
+  - family-names: Raut
+    given-names: Chinmay
+    orcid: "https://orcid.org/0000-0003-0663-383X"
+    affiliation: "Division of Gastroenterology and Hepatology, Department of Internal Medicine, and Department of Computational Medicine and Bioinformatics, University of Michigan, Ann Arbor, MI, USA"
+references:
+  - type: article
+    title: "Biological interpretation of genome-wide association studies using predicted gene functions"
+    authors:
+      - family-names: Pers
+        given-names: Tune H.
+      - family-names: Karjalainen
+        given-names: Juha M.
+      - family-names: Chan
+        given-names: Yingleong
+    journal: "Nature Communications"
+    volume: 6
+    start: 5890
+    year: 2015
+    doi: 10.1038/ncomms6890
+  - type: article
+    title: "High-coverage whole-genome sequencing of the expanded 1000 Genomes Project cohort including 602 trios"
+    authors:
+      - family-names: Byrska-Bishop
+        given-names: Marta
+    journal: "Cell"
+    volume: 185
+    start: 3426
+    year: 2022
+    doi: 10.1016/j.cell.2022.08.004

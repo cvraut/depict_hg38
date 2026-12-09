@@ -1,0 +1,3 @@
+# Zenodo record of this version of DEPICT-GRCh38 (get_data.ps1 downloads the runtime and data zips from it).
+# One line: the record number, its DOI (10.5281/zenodo.N) or its URL.
+10.5281/zenodo.24841737

@@ -1,0 +1,32 @@
+# depict_hg38: this repository holds the code and documentation (= the Zenodo software zip).
+# The runtime and the GRCh38 data come from the other Zenodo zips and unpack into the same folder; they, and
+# everything setup and the app write, stay out of git.
+
+# runtime zip (Python, JDK, PLINK, R)
+/DEPICT_desktop/python/
+/DEPICT_desktop/tools/
+/tools/
+
+# data zips, and the files setup_install.py and DEPICT add to them (.bim/.bed, background loci, Java caches)
+/data_hg38/
+
+# written by setup_install.py, the app and the self-test
+/DEPICT_desktop/config_hg38_template.cfg
+/DEPICT_desktop/app/settings.json
+/DEPICT_desktop/logs/
+/setup_install.log
+/selftest/
+
+# build and editor leftovers
+__pycache__/
+*.pyc
+/DEPICT_desktop/depict/src/java/build/
+*.zip
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# get_data.ps1 downloads
+/_downloads/
